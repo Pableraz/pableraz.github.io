@@ -132,6 +132,10 @@ const galleryData = {
         { type: 'image', src: 'carroFutbolero/CARRO_FUTBOLERO_MEDIA/futboleroSemiarmado.JPG', titleKey: 'futbot-slide2-title', descKey: 'futbot-slide2-desc' },
         { type: 'video', src: 'carroFutbolero/CARRO_FUTBOLERO_MEDIA/funcionamiento.MOV', titleKey: 'futbot-slide3-title', descKey: 'futbot-slide3-desc' },
         { type: 'video', src: 'carroFutbolero/CARRO_FUTBOLERO_MEDIA/movimientos.mov', titleKey: 'futbot-slide4-title', descKey: 'futbot-slide4-desc' }
+    ],
+    intercambiador: [
+        { type: 'image', src: 'images/INTERCAMBIADOR_CALOR_MEDIA/BANCO_DE_PRUEBAS.jpeg', titleKey: 'inter-slide1-title', descKey: 'inter-slide1-desc' },
+        { type: 'image', src: 'images/INTERCAMBIADOR_CALOR_MEDIA/INTERFAZ_HMI_TFT.jpeg', titleKey: 'inter-slide2-title', descKey: 'inter-slide2-desc' }
     ]
 };
 

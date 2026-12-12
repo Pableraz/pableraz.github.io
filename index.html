@@ -134,6 +134,8 @@
                     <div class="skill-category card">
                         <h3><i class="fas fa-microchip"></i> <span data-i18n="skills-hw">Hardware & Embedded</span></h3>
                         <div class="badge-container">
+                            <img src="https://img.shields.io/badge/Microchip%20PIC-ED1C24?style=for-the-badge&logo=microchip&logoColor=white"
+                                alt="Microchip PIC">
                             <img src="https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white"
                                 alt="ESP32">
                             <img src="https://img.shields.io/badge/ESP--IDF-E7352C?style=for-the-badge&logo=espressif&logoColor=white"
@@ -404,6 +406,9 @@
                                     <button type="button" class="btn-card-action" onclick="openGallery('homelab')">
                                         <i class="fas fa-images"></i> <span data-i18n="proj4-gallery-btn">View Gallery</span>
                                     </button>
+                                    <a href="homelab.html" class="btn-card-action">
+                                        <i class="fas fa-server"></i> <span data-i18n="proj7-case-btn">Case Study</span>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -457,6 +462,9 @@
                                     <button type="button" class="btn-card-action" onclick="openGallery('futbot')">
                                         <i class="fas fa-play-circle"></i> <span data-i18n="proj5-gallery-btn">View Gallery</span>
                                     </button>
+                                    <a href="futbot-robot.html" class="btn-card-action">
+                                        <i class="fas fa-robot"></i> <span data-i18n="proj7-case-btn">Case Study</span>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -497,6 +505,65 @@
                                         <span class="expand-text" data-i18n="proj-expand-more">View Details</span>
                                         <i class="fas fa-chevron-down expand-icon"></i>
                                     </button>
+                                    <a href="uas-aerospace.html" class="btn-card-action">
+                                        <i class="fas fa-plane"></i> <span data-i18n="proj7-case-btn">Case Study</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Multivariable Process Control System (UPSIN) -->
+                    <div class="project-card card">
+                        <div class="project-card-image" onclick="openGallery('intercambiador')">
+                            <img src="images/INTERCAMBIADOR_CALOR_MEDIA/BANCO_DE_PRUEBAS.jpeg" alt="Banco de Pruebas Térmico e Hidráulico">
+                            <div class="image-overlay">
+                                <span class="gallery-badge"><i class="fas fa-images"></i> 2 Images</span>
+                                <button class="btn btn-primary gallery-btn"><i class="fas fa-search-plus"></i> <span data-i18n="proj4-gallery-btn">View Gallery</span></button>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 data-i18n="proj7-title">Sistema de Control Multivariable de Procesos (Banco de Pruebas Térmico e Hidráulico)</h3>
+                            <p class="project-lead" data-i18n="proj7-short">Proyecto final de Instrumentación Industrial (UPSIN) enfocado en adquisición de datos, acondicionamiento de señal, control en tiempo real (35 °C – 40 °C), interfaz HMI local y operación segura.</p>
+
+                            <!-- Expandable Details -->
+                            <div class="project-expandable-content" id="proj7-details">
+                                <p class="project-full-desc" data-i18n="proj7-desc">Sistema de control multivariable térmico e hidráulico en tiempo real basado en ESP32-S3-N16R8 CAM (dual-core Xtensa LX7 hasta 240 MHz, 16 MB Flash, 8 MB OPI PSRAM) programado en C++ (Arduino IDE). Monitorea cuatro variables de proceso sin bloquear el ciclo de control mientras comanda una resistencia de inmersión por SSR (con driver NPN TIP41C low-side), bomba, válvula solenoide y buzzer no bloqueante.</p>
+                                <div class="project-spec-box">
+                                    <p data-i18n="proj7-specs">
+                                        <strong>Sensores (4 Variables):</strong> Sonda sumergible DS18B20 (1-Wire, pull-up 4.7 kΩ en GPIO 2), nivel ultrasónico HC-SR04 (TRIG GPIO 6, ECHO GPIO 7 con divisor 1 kΩ/2 kΩ), transductor de presión en línea (GPIO 1 / ADC1_CH0, ADC_11db, divisor 1 kΩ/2 kΩ) y caudalímetro YF-S201 (GPIO 5 interrupción RISING, ~7.5 pulsos/s por L/min).<br><br><strong>Lógica de Control y HMI:</strong> Pantalla TFT 3.5&quot; ST7796S (320×480) con LovyanGFX (SPI3_HOST, 10 MHz) + encoder KY-040. Ciclo automático por histéresis (&lt; 40 °C resistencia ON; &gt; 40.0 °C resistencia OFF + bomba y válvula ON simultáneamente; &lt; 35.0 °C bomba y válvula OFF + resistencia ON) más Modo Manual y 3 pitidos rápidos no bloqueantes (55 ms ON / 55 ms OFF).<br><br><strong>Ingeniería y Depuración:</strong> Estabilización de riel 5 V (4.995 V → 4.63 V) y relés con 3300 µF / 50 V + cerámicos 103 (10 nF); driver TIP41C para SSR (caída a 2.9 V en GPIO); OPI PSRAM y redibujado parcial en ST7796S; diferenciación USB OTG vs. UART0; diagnóstico -127.0 °C en DS18B20.
+                                    </p>
+                                </div>
+                                <div class="project-meta-line">
+                                    <p data-i18n="proj7-inst"><strong>Contexto académico:</strong> Instrumentación Industrial — Universidad Politécnica de Sinaloa (UPSIN).</p>
+                                </div>
+                                <div class="project-code-links">
+                                    <span class="code-links-label">Repositorio:</span>
+                                    <div class="code-buttons">
+                                        <span class="btn btn-secondary" style="font-size: 0.8rem; padding: 4px 12px; display: inline-flex; align-items: center; gap: 5px; cursor: default;"><i class="fab fa-github"></i> [Agregar enlace al repositorio en GitHub]</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="project-card-footer">
+                                <div class="project-tags">
+                                    <span>ESP32-S3</span>
+                                    <span>C++</span>
+                                    <span>LovyanGFX</span>
+                                    <span>ST7796S</span>
+                                    <span>Instrumentación</span>
+                                    <span>1-Wire</span>
+                                    <span>ADC</span>
+                                    <span>PWM/SSR</span>
+                                </div>
+                                <div class="project-actions">
+                                    <button type="button" class="btn-expand" onclick="toggleProjectExpand(this, 'proj7-details')">
+                                        <span class="expand-text" data-i18n="proj-expand-more">View Details</span>
+                                        <i class="fas fa-chevron-down expand-icon"></i>
+                                    </button>
+                                    <a href="control-multivariable.html" class="btn-card-action">
+                                        <i class="fas fa-microchip"></i> <span data-i18n="proj7-case-btn">Ver Caso y Código</span>
+                                    </a>
                                 </div>
                             </div>
                         </div>

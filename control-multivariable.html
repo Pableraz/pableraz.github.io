@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Control Multivariable de Procesos | Pableraz.</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <!-- Google Fonts (misma tipografía del portafolio) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Estilos base del portafolio -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .case-hero {
+            padding: 8.5rem 0 4rem;
+            background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg-color) 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .case-breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .case-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--accent-color);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .case-hero h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1.25rem;
+            line-height: 1.15;
+        }
+
+        .case-lead {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 820px;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .case-badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin-bottom: 2rem;
+        }
+
+        .case-badges-row span {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            background-color: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.22);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+        }
+
+        .case-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .media-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .media-showcase-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .media-showcase-card img {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .media-showcase-caption {
+            padding: 1rem 1.25rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            line-height: 1.5;
+        }
+
+        .media-showcase-caption strong {
+            color: var(--text-main);
+        }
+
+        .arch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .arch-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .arch-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .arch-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(59, 130, 246, 0.12);
+            color: var(--primary-color);
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .arch-icon.emerald {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--accent-color);
+        }
+
+        .arch-card h3 {
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .arch-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .arch-list li strong {
+            color: var(--text-main);
+        }
+
+        .arch-list code, .pin-table code, .control-card code, .trouble-body code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84em;
+            background: var(--bg-alt);
+            border: 1px solid var(--border-color);
+            padding: 0.1rem 0.35rem;
+            border-radius: 4px;
+            color: var(--primary-color);
+        }
+
+        .table-wrapper {
+            margin-top: 2.5rem;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .pin-table th {
+            background: var(--bg-alt);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .pin-table td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-muted);
+            vertical-align: top;
+        }
+
+        .pin-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .control-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .control-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .state-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        .state-step {
+            padding: 0.9rem 1rem;
+            border-radius: 8px;
+            background: var(--bg-alt);
+            border-left: 4px solid var(--primary-color);
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .state-step.hot {
+            border-left-color: #ef4444;
+        }
+
+        .state-step.cool {
+            border-left-color: var(--accent-color);
+        }
+
+        .state-step strong {
+            color: var(--text-main);
+        }
+
+        /* Tabs */
+        .tabs-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 2rem 0 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Accordion Troubleshooting */
+        .trouble-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .trouble-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .trouble-trigger {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 1.15rem 1.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            text-align: left;
+            cursor: pointer;
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.02rem;
+            font-weight: 600;
+        }
+
+        .trouble-trigger:hover {
+            background: var(--bg-alt);
+        }
+
+        .trouble-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .trouble-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.12);
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .trouble-body {
+            display: none;
+            padding: 0 1.35rem 1.25rem 1.35rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            line-height: 1.65;
+        }
+
+        .trouble-item.open .trouble-body {
+            display: block;
+            padding-top: 1rem;
+        }
+
+        .trouble-item.open .trouble-chevron {
+            transform: rotate(180deg);
+        }
+
+        .trouble-chevron {
+            transition: transform 0.25s ease;
+            color: var(--text-muted);
+        }
+
+        .code-block-wrap {
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            overflow: hidden;
+        }
+
+        .code-block-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.85rem 1.25rem;
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+            font-size: 0.85rem;
+        }
+
+        .code-block-wrap pre {
+            margin: 0;
+            padding: 1.25rem;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Pableraz<span>.</span></a>
+            <div class="nav-links">
+                <a href="index.html#projects" class="nav-link" data-i18n="cm-nav-back"><i class="fas fa-arrow-left"></i> Volver al Portafolio</a>
+                <a href="#arquitectura" class="nav-link" data-i18n="cm-nav-arch">Arquitectura</a>
+                <a href="#control" class="nav-link" data-i18n="cm-nav-control">Lógica de Control</a>
+                <a href="#troubleshooting" class="nav-link" data-i18n="cm-nav-trouble">Troubleshooting &amp; Código</a>
+            </div>
+            <div class="nav-actions">
+                <button id="lang-toggle" aria-label="Toggle Language" class="lang-btn">ES</button>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero & Resumen Ejecutivo -->
+        <header class="case-hero">
+            <div class="container">
+                <a href="index.html#projects" class="case-breadcrumb" data-i18n="cm-breadcrumb">
+                    <i class="fas fa-chevron-left"></i> Proyectos / Instrumentación Industrial (UPSIN)
+                </a>
+                <div class="case-badge" data-i18n="cm-badge">
+                    <i class="fas fa-graduation-cap"></i> Proyecto Final — Instrumentación Industrial · Universidad Politécnica de Sinaloa (UPSIN)
+                </div>
+                <h1 data-i18n="cm-title">Sistema de Control Multivariable de Procesos<br><span style="color: var(--primary-color);">Banco de Pruebas Térmico e Hidráulico</span></h1>
+                <p class="case-lead" data-i18n="cm-lead">
+                    Sistema embebido de control en tiempo real enfocado en adquisición de datos de cuatro variables de proceso
+                    (temperatura, nivel, presión y caudal), acondicionamiento de señal, interfaz HMI local sobre TFT ST7796S con
+                    encoder rotatorio y operación segura de actuadores térmicos e hidráulicos mediante ESP32-S3-N16R8 CAM.
+                </p>
+
+                <div class="case-badges-row">
+                    <span>ESP32-S3</span>
+                    <span>C++</span>
+                    <span>LovyanGFX</span>
+                    <span>ST7796S</span>
+                    <span>Instrumentación</span>
+                    <span>1-Wire</span>
+                    <span>ADC</span>
+                    <span>PWM/SSR</span>
+                </div>
+
+                <div class="case-cta-row">
+                    <span class="btn btn-primary" style="cursor: default;">
+                        <i class="fab fa-github"></i> [Agregar enlace al repositorio en GitHub]
+                    </span>
+                    <a href="#arquitectura" class="btn btn-secondary" data-i18n="cm-btn-arch">
+                        <i class="fas fa-sitemap"></i> Mapa de Pines y Hardware
+                    </a>
+                    <a href="#troubleshooting" class="btn btn-secondary" data-i18n="cm-btn-trouble">
+                        <i class="fas fa-wrench"></i> Problemas Resueltos (6)
+                    </a>
+                </div>
+
+                <div class="media-showcase-grid">
+                    <figure class="media-showcase-card">
+                        <img src="images/INTERCAMBIADOR_CALOR_MEDIA/BANCO_DE_PRUEBAS.jpeg" alt="Banco de Pruebas Térmico e Hidráulico">
+                        <figcaption class="media-showcase-caption" data-i18n="cm-fig1-cap">
+                            <strong>Banco de Pruebas Térmico e Hidráulico:</strong> Montaje físico completo integrando ESP32-S3-N16R8 CAM, sensores, etapa de potencia SSR (TIP41C) y relés HW-383.
+                        </figcaption>
+                    </figure>
+                    <figure class="media-showcase-card">
+                        <img src="images/INTERCAMBIADOR_CALOR_MEDIA/INTERFAZ_HMI_TFT.jpeg" alt="Interfaz HMI Local en TFT ST7796S">
+                        <figcaption class="media-showcase-caption" data-i18n="cm-fig2-cap">
+                            <strong>Interfaz HMI Local en TFT ST7796S (320×480):</strong> Monitoreo multivariable en tiempo real y navegación de menú con LovyanGFX (SPI3_HOST @ 10 MHz) y encoder KY-040.
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </header>
+
+        <!-- Arquitectura del Sistema y Mapa de Pines -->
+        <section id="arquitectura" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="cm-arch-title">Arquitectura del Sistema y Hardware</h2>
+                    <div class="header-line"></div>
+                    <p class="section-subtitle" data-i18n="cm-arch-sub">Integración de cómputo, interfaz HMI local, acondicionamiento de 4 sensores y etapa de potencia aislada.</p>
+                </div>
+
+                <div class="arch-grid">
+                    <!-- MCU & HMI -->
+                    <div class="arch-card">
+                        <div class="arch-card-header">
+                            <div class="arch-icon"><i class="fas fa-microchip"></i></div>
+                            <h3 data-i18n="cm-card1-title">Cómputo e Interfaz HMI</h3>
+                        </div>
+                        <ul class="arch-list">
+                            <li data-i18n="cm-card1-li1"><strong>Microcontrolador:</strong> <code>ESP32-S3-N16R8 CAM</code> (módulo <code>ESP32-S3-WROOM-1</code>, dual-core Xtensa LX7 hasta 240 MHz, 16 MB Flash, 8 MB OPI PSRAM) programado en C++ (Arduino IDE).</li>
+                            <li data-i18n="cm-card1-li2"><strong>Pantalla TFT:</strong> 3.5&quot; <code>ST7796S</code> (320×480) controlada con <strong>LovyanGFX</strong> sobre bus SPI (<code>SPI3_HOST</code>) a <code>10 MHz</code>.</li>
+                            <li data-i18n="cm-card1-li3"><strong>Navegación:</strong> Encoder rotatorio <code>KY-040</code> (<code>CLK</code>, <code>DT</code>, <code>SW</code>) para alternar modos y controlar actuadores en menú no bloqueante.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Sensores -->
+                    <div class="arch-card">
+                        <div class="arch-card-header">
+                            <div class="arch-icon emerald"><i class="fas fa-wave-square"></i></div>
+                            <h3 data-i18n="cm-card2-title">Sensores (4 Variables de Proceso)</h3>
+                        </div>
+                        <ul class="arch-list">
+                            <li data-i18n="cm-card2-li1"><strong>Temperatura (<code>DS18B20</code>):</strong> Sonda sumergible en bus 1-Wire con resistencia <em>pull-up</em> de <code>4.7 kΩ</code> a <code>3.3 V</code> en <code>GPIO 2</code>. (Originalmente se contempló un segundo sensor en <code>GPIO 4</code>, el cual falló/se retiró dejando <code>GPIO 2</code> como sonda activa).</li>
+                            <li data-i18n="cm-card2-li2"><strong>Nivel / Distancia (<code>HC-SR04</code>):</strong> <code>TRIG</code> en <code>GPIO 6</code>, <code>ECHO</code> en <code>GPIO 7</code> con divisor resistivo <code>1 kΩ / 2 kΩ</code> para adaptar a <code>3.3 V</code>.</li>
+                            <li data-i18n="cm-card2-li3"><strong>Presión:</strong> Transductor en línea en <code>GPIO 1</code> (<code>ADC1_CH0</code>), lectura con <code>analogReadMilliVolts</code>, atenuación <code>ADC_11db</code> y divisor resistivo <code>1 kΩ / 2 kΩ</code> para escalar la señal hacia el rango del ADC.</li>
+                            <li data-i18n="cm-card2-li4"><strong>Flujo / Caudal (<code>YF-S201</code>):</strong> Sensor de efecto Hall / turbina en <code>GPIO 5</code> con interrupción externa <code>RISING</code> y divisor <code>1 kΩ / 2 kΩ</code> (factor de referencia ~<code>7.5</code> pulsos/seg por L/min).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Actuadores -->
+                    <div class="arch-card">
+                        <div class="arch-card-header">
+                            <div class="arch-icon"><i class="fas fa-bolt"></i></div>
+                            <h3 data-i18n="cm-card3-title">Actuadores y Señalización</h3>
+                        </div>
+                        <ul class="arch-list">
+                            <li data-i18n="cm-card3-li1"><strong>Resistencia de inmersión:</strong> Relé de estado sólido (<code>SSR</code>) excitado por transistor NPN <code>TIP41C</code> en configuración <em>low-side</em> (resistencia de base <code>330 Ω–470 Ω</code> y <em>pull-down</em> opcional de <code>10 kΩ</code>) para garantizar conmutación firme con los niveles lógicos del ESP32-S3.</li>
+                            <li data-i18n="cm-card3-li2"><strong>Bomba y Válvula solenoide:</strong> Bomba en <code>GPIO 8</code> y válvula solenoide en <code>GPIO 9</code> mediante módulo de relés (<code>HW-383</code>) con alimentación y aislamiento apropiados, lógica configurable (<code>RELAY_ACTIVE_LOW</code>) y arranque seguro.</li>
+                            <li data-i18n="cm-card3-li3"><strong>Buzzer (<code>GPIO 47</code>):</strong> Alertas sonoras no bloqueantes de <strong>3 pitidos rápidos</strong> (<code>55 ms</code> ON / <code>55 ms</code> OFF) en cada cambio de estado de actuador durante el proceso.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tabla de Mapa de Pines -->
+                <div class="table-wrapper">
+                    <table class="pin-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="cm-th1">Subsistema / Señal</th>
+                                <th data-i18n="cm-th2">Componente</th>
+                                <th data-i18n="cm-th3">Pin / Bus ESP32-S3</th>
+                                <th data-i18n="cm-th4">Acondicionamiento / Notas Técnicas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-i18n="cm-row1-sub"><strong>Presión</strong></td>
+                                <td data-i18n="cm-row1-comp">Transductor de presión en línea</td>
+                                <td><code>GPIO 1</code> (<code>ADC1_CH0</code>)</td>
+                                <td data-i18n="cm-row1-note"><code>analogReadMilliVolts</code> + atenuación <code>ADC_11db</code> + divisor resistivo <code>1 kΩ / 2 kΩ</code></td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="cm-row2-sub"><strong>Temperatura</strong></td>
+                                <td data-i18n="cm-row2-comp">DS18B20 sumergible</td>
+                                <td data-i18n="cm-row2-pin"><code>GPIO 2</code> (1-Wire)</td>
+                                <td data-i18n="cm-row2-note">Resistencia <em>pull-up</em> <code>4.7 kΩ</code> a <code>3.3 V</code> (sonda en <code>GPIO 4</code> retirada por fallo)</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="cm-row3-sub"><strong>Flujo / Caudal</strong></td>
+                                <td data-i18n="cm-row3-comp">YF-S201 (efecto Hall)</td>
+                                <td data-i18n="cm-row3-pin"><code>GPIO 5</code> (IRQ <code>RISING</code>)</td>
+                                <td data-i18n="cm-row3-note">Divisor resistivo <code>1 kΩ / 2 kΩ</code>; factor ~<code>7.5</code> pulsos/s por L/min</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="cm-row4-sub"><strong>Nivel / Distancia</strong></td>
+                                <td>HC-SR04</td>
+                                <td><code>TRIG: GPIO 6</code> · <code>ECHO: GPIO 7</code></td>
+                                <td data-i18n="cm-row4-note">Divisor resistivo <code>1 kΩ / 2 kΩ</code> en <code>ECHO</code> para adaptar a <code>3.3 V</code></td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="cm-row5-sub"><strong>Bomba</strong></td>
+                                <td data-i18n="cm-row5-comp">Módulo de relés HW-383</td>
+                                <td><code>GPIO 8</code></td>
+                                <td data-i18n="cm-row5-note">Lógica configurable <code>RELAY_ACTIVE_LOW</code> y arranque seguro en OFF</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="cm-row6-sub"><strong>Válvula solenoide</strong></td>
+                                <td data-i18n="cm-row6-comp">Módulo de relés HW-383</td>
+                                <td><code>GPIO 9</code></td>
+                                <td data-i18n="cm-row6-note">Activación simultánea con bomba al superar <code>40.0 °C</code> en modo automático</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="cm-row7-sub"><strong>Resistencia de inmersión</strong></td>
+                                <td data-i18n="cm-row7-comp">SSR + Driver NPN TIP41C</td>
+                                <td data-i18n="cm-row7-pin">Salida hacia base TIP41C</td>
+                                <td data-i18n="cm-row7-note">Conmutación <em>low-side</em> hacia <code>GND</code>, R base <code>330 Ω–470 Ω</code>, <em>pull-down</em> opcional <code>10 kΩ</code>, <code>+5 V</code> en borne <code>+</code> del SSR</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="cm-row8-sub"><strong>Pantalla TFT HMI</strong></td>
+                                <td>ST7796S 3.5&quot; (320×480)</td>
+                                <td><code>SPI3_HOST</code>: <code>CS=10</code>, <code>MOSI=11</code>, <code>SCLK=12</code>, <code>DC=13</code>, <code>RST=14</code>, <code>BL=21</code></td>
+                                <td data-i18n="cm-row8-note">LovyanGFX a <code>10 MHz</code> con <code>OPI PSRAM</code> habilitada y actualización parcial</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="cm-row9-sub"><strong>Control HMI</strong></td>
+                                <td data-i18n="cm-row9-comp">Encoder rotatorio KY-040</td>
+                                <td><code>CLK</code>, <code>DT</code>, <code>SW</code></td>
+                                <td data-i18n="cm-row9-note">Lectura no bloqueante para navegación de menú (Automático / Manual)</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="cm-row10-sub"><strong>Señalización</strong></td>
+                                <td data-i18n="cm-row10-comp">Buzzer</td>
+                                <td><code>GPIO 47</code></td>
+                                <td data-i18n="cm-row10-note">Secuencia no bloqueante de 3 pitidos rápidos (<code>55 ms</code> ON / <code>55 ms</code> OFF)</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="cm-row11-sub"><strong>Comunicación Serial</strong></td>
+                                <td>USB OTG / USB UART</td>
+                                <td>OTG: <code>GPIO 19 / 20</code> · UART0: <code>GPIO 43 / 44</code></td>
+                                <td data-i18n="cm-row11-note">Operación estable por USB OTG nativo con <code>USB CDC On Boot</code> habilitado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lógica de Control -->
+        <section id="control" class="section bg-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="cm-ctrl-title">Lógica de Control y Modos de Operación</h2>
+                    <div class="header-line"></div>
+                    <p class="section-subtitle" data-i18n="cm-ctrl-sub">Arranque seguro, ciclo automático de histéresis térmica (35 °C – 40 °C), monitoreo multivariable continuo y modo manual.</p>
+                </div>
+
+                <div class="control-grid">
+                    <div class="control-card">
+                        <h3 data-i18n="cm-ctrl1-title"><i class="fas fa-power-off" style="color: var(--primary-color);"></i> Arranque Seguro y Modo Automático</h3>
+                        <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1rem;" data-i18n="cm-ctrl1-desc">
+                            Al energizar el sistema, todo inicia apagado (<code>Proceso: OFF</code>, resistencia, bomba, válvula y buzzer inactivos). Desde el menú con el encoder <code>KY-040</code> se activa el <strong>Modo Proceso Automático (35 °C – 40 °C)</strong>:
+                        </p>
+                        <div class="state-flow">
+                            <div class="state-step hot" data-i18n="cm-step1">
+                                <strong>1. Etapa de Calentamiento (&lt; 40.0 °C al iniciar):</strong><br>
+                                Enciende la resistencia de inmersión (<code>SSR</code>) y mantiene bomba y válvula solenoide apagadas.
+                            </div>
+                            <div class="state-step cool" data-i18n="cm-step2">
+                                <strong>2. Umbral Superior (&gt; 40.0 °C):</strong><br>
+                                Apaga la resistencia (<code>SSR</code>) y enciende <strong>simultáneamente</strong> la válvula solenoide (<code>GPIO 9</code>) y la bomba (<code>GPIO 8</code>).
+                            </div>
+                            <div class="state-step" data-i18n="cm-step3">
+                                <strong>3. Umbral Inferior (&lt; 35.0 °C):</strong><br>
+                                Apaga bomba y válvula y vuelve a encender la resistencia de inmersión, repitiendo el ciclo de histéresis mientras el proceso esté activo.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-card">
+                        <h3 data-i18n="cm-ctrl2-title"><i class="fas fa-sliders-h" style="color: var(--accent-color);"></i> Modo Manual y Ejecución No Bloqueante</h3>
+                        <ul class="arch-list">
+                            <li data-i18n="cm-ctrl2-li1"><strong>Monitoreo en tiempo real:</strong> Los sensores de presión (<code>GPIO 1</code>), caudal (<code>GPIO 5</code>) y nivel (<code>GPIO 6 / 7</code>) se leen y muestran en la pantalla TFT en tiempo real sin bloquear el ciclo ni interferir en la secuencia térmica.</li>
+                            <li data-i18n="cm-ctrl2-li2"><strong>Alertas sonoras no bloqueantes:</strong> Cada cambio de estado en los actuadores dispara una secuencia no bloqueante de <strong>3 pitidos rápidos</strong> (<code>55 ms</code> ON / <code>55 ms</code> OFF) en el buzzer (<code>GPIO 47</code>).</li>
+                            <li data-i18n="cm-ctrl2-li3"><strong>Modo Manual:</strong> Permite alternar desde el menú del encoder para controlar individualmente la resistencia (<code>SSR</code>), bomba, válvula o buzzer, así como apagar y reiniciar estados de forma segura.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Troubleshooting y Código Fuente (Pestañas + Desplegables) -->
+        <section id="troubleshooting" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="cm-tr-title">Retos de Ingeniería y Código Fuente</h2>
+                    <div class="header-line"></div>
+                    <p class="section-subtitle" data-i18n="cm-tr-sub">Problemas reales diagnosticados durante el armado y pruebas en banco, junto con la estructura del firmware.</p>
+                </div>
+
+                <div class="tabs-header" role="tablist">
+                    <button type="button" class="tab-btn active" onclick="switchTab(event, 'tab-trouble')" data-i18n="cm-tab1">
+                        <i class="fas fa-tools"></i> Problemas Reales Resueltos (6)
+                    </button>
+                    <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-code')" data-i18n="cm-tab2">
+                        <i class="fas fa-code"></i> Código Fuente Principal
+                    </button>
+                </div>
+
+                <!-- Tab 1: Troubleshooting -->
+                <div id="tab-trouble" class="tab-panel active">
+                    <div class="trouble-list">
+                        <div class="trouble-item open">
+                            <button type="button" class="trouble-trigger" onclick="toggleTrouble(this)">
+                                <span class="trouble-title-wrap">
+                                    <span class="trouble-num">1</span>
+                                    <span data-i18n="cm-tr1-title">Caídas de tensión y disparo espurio de relés en protoboard</span>
+                                </span>
+                                <i class="fas fa-chevron-down trouble-chevron"></i>
+                            </button>
+                            <div class="trouble-body" data-i18n="cm-tr1-body">
+                                <strong>Problema observado:</strong> Caída de <code>4.995 V</code> a <code>4.63 V</code> en el riel de 5 V (<code>4.57 V–4.735 V</code> en el ESP32-S3) con consumo cercano a <code>~350 mA</code> (ESP32-S3 + TFT ST7796S + periféricos), acompañada de activación involuntaria de relés al tocar el riel con el multímetro por tierras flojas y resistencia de contactos.<br><br>
+                                <strong>Solución implementada:</strong> Se estabilizó el riel agregando un capacitor electrolítico de <code>3300 µF / 50 V</code> más capacitores cerámicos de lenteja <code>103</code> (<code>10 nF</code>) en <code>5 V / GND</code> y <code>3V3 / GND</code>, además de asegurar una tierra común firme y cables cortos y directos.
+                            </div>
+                        </div>
+
+                        <div class="trouble-item">
+                            <button type="button" class="trouble-trigger" onclick="toggleTrouble(this)">
+                                <span class="trouble-title-wrap">
+                                    <span class="trouble-num">2</span>
+                                    <span data-i18n="cm-tr2-title">Disparo insuficiente del SSR directo desde GPIO (2.9 V bajo carga)</span>
+                                </span>
+                                <i class="fas fa-chevron-down trouble-chevron"></i>
+                            </button>
+                            <div class="trouble-body" data-i18n="cm-tr2-body">
+                                <strong>Problema observado:</strong> El pin GPIO del ESP32-S3 caía de <code>~3.2 V</code> en vacío a <code>~2.9 V</code> al polarizar directamente la entrada del relé de estado sólido (SSR), resultando insuficiente para encenderlo con fiabilidad.<br><br>
+                                <strong>Solución implementada:</strong> Se implementó un driver con transistor NPN <strong>TIP41C</strong> en configuración <em>low-side</em> conmutando hacia <code>GND</code> (con resistencia de base de <code>330 Ω–470 Ω</code> y <em>pull-down</em> opcional de <code>10 kΩ</code>) y el riel de <code>5 V</code> conectado en el borne <code>+</code> del SSR.
+                            </div>
+                        </div>
+
+                        <div class="trouble-item">
+                            <button type="button" class="trouble-trigger" onclick="toggleTrouble(this)">
+                                <span class="trouble-title-wrap">
+                                    <span class="trouble-num">3</span>
+                                    <span data-i18n="cm-tr3-title">Pantalla ST7796S en blanco al inicio</span>
+                                </span>
+                                <i class="fas fa-chevron-down trouble-chevron"></i>
+                            </button>
+                            <div class="trouble-body" data-i18n="cm-tr3-body">
+                                <strong>Problema observado:</strong> La pantalla TFT 3.5&quot; ST7796S permanecía en blanco durante la inicialización del sistema.<br><br>
+                                <strong>Solución implementada:</strong> Se habilitó <strong>OPI PSRAM</strong> en las opciones de compilación del ESP32-S3-N16R8 CAM, se verificó el cableado SPI (<code>CS=10</code>, <code>MOSI=11</code>, <code>SCLK=12</code>, <code>DC=13</code>, <code>RST=14</code>, <code>BL=21</code>), se ajustó la frecuencia SPI a <code>10 MHz</code> en LovyanGFX y se eliminaron redibujados completos bloqueantes usando <code>setTextPadding</code> y actualización parcial del menú.
+                            </div>
+                        </div>
+
+                        <div class="trouble-item">
+                            <button type="button" class="trouble-trigger" onclick="toggleTrouble(this)">
+                                <span class="trouble-title-wrap">
+                                    <span class="trouble-num">4</span>
+                                    <span data-i18n="cm-tr4-title">Comunicación serial y puertos USB OTG vs. USB UART</span>
+                                </span>
+                                <i class="fas fa-chevron-down trouble-chevron"></i>
+                            </button>
+                            <div class="trouble-body" data-i18n="cm-tr4-body">
+                                <strong>Problema observado:</strong> Confusión e inestabilidad al depurar por puerto serial dependiendo del conector USB utilizado en la placa ESP32-S3-N16R8 CAM.<br><br>
+                                <strong>Solución implementada:</strong> Se identificó la diferencia entre el puerto <strong>USB OTG</strong> nativo (<code>GPIO 19</code> / <code>GPIO 20</code>, habilitando <code>USB CDC On Boot</code>) y el puerto <strong>USB UART</strong> (<code>UART0</code>, <code>GPIO 43</code> / <code>GPIO 44</code>), trabajando de forma estable por USB OTG con la etapa de potencia aislada durante las pruebas.
+                            </div>
+                        </div>
+
+                        <div class="trouble-item">
+                            <button type="button" class="trouble-trigger" onclick="toggleTrouble(this)">
+                                <span class="trouble-title-wrap">
+                                    <span class="trouble-num">5</span>
+                                    <span data-i18n="cm-tr5-title">Diagnóstico de sensor DS18B20 (-127.0 °C)</span>
+                                </span>
+                                <i class="fas fa-chevron-down trouble-chevron"></i>
+                            </button>
+                            <div class="trouble-body" data-i18n="cm-tr5-body">
+                                <strong>Problema observado:</strong> Lectura errónea constante de <code>-127.0 °C</code> en la adquisición térmica.<br><br>
+                                <strong>Solución implementada:</strong> Se diagnosticó fallo en el bus 1-Wire (resistencia <em>pull-up</em> de <code>4.7 kΩ</code> y verificación de sonda dañada), retirando el segundo sensor defectuoso en <code>GPIO 4</code> y consolidando el control térmico con la sonda operativa en <code>GPIO 2</code>.
+                            </div>
+                        </div>
+
+                        <div class="trouble-item">
+                            <button type="button" class="trouble-trigger" onclick="toggleTrouble(this)">
+                                <span class="trouble-title-wrap">
+                                    <span class="trouble-num">6</span>
+                                    <span data-i18n="cm-tr6-title">Lógica de relés y redibujado sin bloqueos</span>
+                                </span>
+                                <i class="fas fa-chevron-down trouble-chevron"></i>
+                            </button>
+                            <div class="trouble-body" data-i18n="cm-tr6-body">
+                                <strong>Problema observado:</strong> Inversión de estados en módulo de relés y bloqueos/errores de tipos al formatear texto en pantalla.<br><br>
+                                <strong>Solución implementada:</strong> Se parametrizó la lógica de relés mediante <code>RELAY_ACTIVE_LOW</code> con arranque seguro y se estandarizó el renderizado en LovyanGFX con buffers <code>char</code> / <code>snprintf</code> sin errores de conversión de tipos, manteniendo el <code>loop()</code> completamente no bloqueante para lectura del encoder, interrupciones de caudal y temporización del buzzer.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Código Fuente Principal -->
+                <div id="tab-code" class="tab-panel">
+                    <div class="code-block-wrap">
+                        <div class="code-block-header">
+                            <span data-i18n="cm-code-hdr"><i class="fas fa-file-code"></i> Arquitectura principal en C++ (ESP32-S3 · Arduino IDE · LovyanGFX)</span>
+                            <span>[Agregar enlace al repositorio en GitHub]</span>
+                        </div>
+                        <pre><code>// ============================================================================
+// Sistema de Control Multivariable de Procesos (UPSIN - Instrumentación Industrial)
+// MCU: ESP32-S3-N16R8 CAM (OPI PSRAM habilitada, USB CDC On Boot)
+// HMI: TFT 3.5" ST7796S (320x480) vía LovyanGFX (SPI3_HOST @ 10 MHz) + KY-040
+// ============================================================================
+
+// --- Mapa de Pines Verificado ---
+constexpr int PIN_PRESSURE_ADC = 1;   // ADC1_CH0 (analogReadMilliVolts, ADC_11db, div 1k/2k)
+constexpr int PIN_TEMP_1WIRE   = 2;   // DS18B20 sumergible (pull-up 4.7 kOhm a 3.3V)
+constexpr int PIN_FLOW_HALL    = 5;   // YF-S201 (IRQ RISING, div 1k/2k, ~7.5 pulsos/s por L/min)
+constexpr int PIN_HCSR04_TRIG  = 6;   // HC-SR04 TRIG
+constexpr int PIN_HCSR04_ECHO  = 7;   // HC-SR04 ECHO (div 1k/2k a 3.3V)
+constexpr int PIN_PUMP_RELAY   = 8;   // Bomba (módulo relés HW-383)
+constexpr int PIN_VALVE_RELAY  = 9;   // Válvula solenoide (módulo relés HW-383)
+constexpr int PIN_BUZZER       = 47;  // Buzzer (3 pitidos: 55 ms ON / 55 ms OFF)
+
+// Pines SPI3_HOST para TFT ST7796S: CS=10, MOSI=11, SCLK=12, DC=13, RST=14, BL=21
+constexpr bool RELAY_ACTIVE_LOW = true;
+
+// --- Parámetros de Control por Histéresis ---
+constexpr float TEMP_MAX_C = 40.0f;
+constexpr float TEMP_MIN_C = 35.0f;
+
+// Máquina de estados no bloqueante en loop():
+// 1. Arranque seguro: Proceso OFF (resistencia SSR, bomba, válvula y buzzer inactivos).
+// 2. Modo Automático (35 °C - 40 °C):
+//    - Calentamiento (&lt; 40.0 °C al iniciar): SSR ON, bomba OFF, válvula OFF.
+//    - Al superar 40.0 °C: SSR OFF, bomba ON y válvula ON simultáneamente.
+//    - Al bajar de 35.0 °C: bomba OFF, válvula OFF, SSR ON (repite histéresis).
+// 3. Modo Manual: control individual de SSR, bomba, válvula y buzzer desde menú KY-040.
+// 4. Buzzer no bloqueante (millis): 3 pitidos rápidos (55 ms ON / 55 ms OFF) por cambio de estado.
+// 5. Renderizado parcial en LovyanGFX con char/snprintf y setTextPadding().</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p data-i18n="footer-rights">&copy; 2026 Jose Pablo Morales Tirado. All rights reserved.</p>
+                <a href="index.html#projects" class="btn btn-secondary" style="padding: 0.45rem 1rem; font-size: 0.85rem;" data-i18n="cm-footer-back">
+                    <i class="fas fa-arrow-left"></i> Volver a Proyectos
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/translations.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        function switchTab(evt, tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+            evt.currentTarget.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        function toggleTrouble(button) {
+            const item = button.closest('.trouble-item');
+            item.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
